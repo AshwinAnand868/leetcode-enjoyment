@@ -1,62 +1,79 @@
 class Solution {
 
-    int count = 0;
-
-    private void countInversion(int[] nums, int low, int mid, int high) {
-        int right = mid + 1;
-
-        for(int i = low; i <= mid; ++i) {
-            while(right <= high && (long) nums[i] > (long) 2 * nums[right]) {
-                right++;
-            }
-
-            count += (right - (mid + 1));
-        }
-    }
-    
-    private void merge(int[] nums, int low, int mid, int high) {
-        int[] temp = new int[high - low + 1];
-
-        int i = low;
+    private long mergeAndCount(int[] nums, int left, int mid, int right) {
+        int i = left;
         int j = mid + 1;
-        int k = 0;
+        long reverse = 0;
 
-        while (i <= mid && j <= high) {
-            if (nums[i] <= nums[j]) {
-                temp[k++] = nums[i++];
-            } else {
-                temp[k++] = nums[j++];
+        int index = 0;
+
+        int[] temp = new int[right - left + 1];
+
+        int tempJ = j;
+        for(int tempI = i; tempI <= mid; ++tempI) {
+            while(tempJ <= right && nums[tempI] > nums[tempJ] * 2L) {
+                tempJ++;
             }
+
+            reverse += tempJ - j;
         }
 
-        while (i <= mid) {
-            temp[k++] = nums[i++];
+        while(i <= mid && j <= right) {
+            if(nums[i] <= nums[j]) {
+                temp[index] = nums[i];
+                i++;
+            } else {
+                temp[index] = nums[j];
+                j++;
+            }
+
+            index++;
         }
 
-        while (j <= high) {
-            temp[k++] = nums[j++];
+        while(i <= mid) {
+            temp[index] = nums[i];
+            i++;
+            index++;
         }
 
-        for (int x = 0; x < temp.length; x++) {
-            nums[low + x] = temp[x];
+        while(j <= right) {
+            temp[index] = nums[j];
+            j++;
+            index++;
         }
+
+        for(int current = 0; current < temp.length; ++current) {
+            nums[left + current] = temp[current];
+        }
+
+        return reverse;
     }
 
-    public void mergeSort(int[] nums, int low, int high) {
-        if (low >= high) {
-            return;
+    private long mergeSort(int[] nums, int left, int right) {
+
+        // base case
+        if(left >= right) {
+            return 0; // no further elements to process
         }
 
-        int mid = low + (high - low) / 2;
+        long inversions = 0;
 
-        mergeSort(nums, low, mid);
-        mergeSort(nums, mid + 1, high);
-        countInversion(nums, low, mid, high);
-        merge(nums, low, mid, high);
+        // lets divide the array into two halves
+        int mid = left + (right - left) / 2;
+
+        // divide the left half and get its inversion
+        inversions += mergeSort(nums, left, mid);
+
+        // divide the right half and get its inversion
+        inversions += mergeSort(nums, mid + 1, right);
+
+        // merge both the halves and get their cross reverse pairs count
+        inversions += mergeAndCount(nums, left, mid, right);
+
+        return inversions;
     }
 
     public int reversePairs(int[] nums) {
-        mergeSort(nums, 0, nums.length - 1);
-        return count;
+        return (int) mergeSort(nums, 0, nums.length - 1);
     }
 }
