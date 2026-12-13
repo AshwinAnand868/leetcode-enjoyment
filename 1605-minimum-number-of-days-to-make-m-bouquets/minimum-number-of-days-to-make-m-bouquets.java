@@ -16,7 +16,7 @@ class Solution {
 
         int flowersPicked = 0;
 
-        for(int i = 0; i < bloomDay.length && currentBouqets < m; ++i) {
+        for(int i = 0; i < bloomDay.length; ++i) {
             if(daysPassed >= bloomDay[i]) {
                 flowersPicked++;
 
@@ -29,7 +29,7 @@ class Solution {
             }
         }
 
-        return currentBouqets == m ? true : false;
+        return currentBouqets >= m ? true : false;
     }
 
     public int minDays(int[] bloomDay, int m, int k) {
