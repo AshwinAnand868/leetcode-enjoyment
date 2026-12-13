@@ -5,12 +5,10 @@ class Solution {
         int days = 1;
 
         for(int i = 0; i < weights.length; ++i) {
-            if(weights[i] + load > capacity) {
-                // capacity reached! let's ship the current load before adding more
-                days += 1;
+            load += weights[i];
+            if(load > capacity) {
                 load = weights[i];
-            } else {
-                load += weights[i];
+                days++; // other items will be shipped next day
             }
         }
 
