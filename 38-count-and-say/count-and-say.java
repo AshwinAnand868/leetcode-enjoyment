@@ -1,36 +1,49 @@
 class Solution {
-    private String rle(String curr) {
-        int count = 1;
-        StringBuilder str = new StringBuilder();
 
-        for (int i = 0; i < curr.length() - 1; i++) {
-            if (curr.charAt(i) == curr.charAt(i + 1)) {
+    // first of all we have to find the RLE of the current string, that we will do using our
+    // rle function
+
+    public String rle(String s) {
+        int count = 1;
+        int n = s.length();
+
+        StringBuilder sb = new StringBuilder();
+
+        for(int i = 0; i < n - 1; ++i) {
+            if(s.charAt(i) == s.charAt(i + 1)) {
                 count++;
             } else {
-                str.append(count);
-                str.append(curr.charAt(i));
+                sb.append(count);
+                sb.append(s.charAt(i));
+                // we reset the count then
                 count = 1;
             }
         }
 
-        str.append(count);
-        str.append(curr.charAt(curr.length() - 1));
-        
-        return str.toString();
+        if(count > 0) {
+            sb.append(count);
+            sb.append(s.charAt(s.length() - 1));
+        }
+
+        return sb.toString();
     }
 
-    private String countAndSayRecursive(int num, int n, String curr) {
-        if (num == n)
+    // recursive helper
+    public String countAndSayRecursive(int currNum, int upto, String curr) {
+        if(currNum == upto) {
             return curr;
-        curr =  rle(curr);
-        return countAndSayRecursive(num + 1, n,curr);
+        }
 
+        // we first get the curr's rle
+        curr = rle(curr);
+        return countAndSayRecursive(currNum + 1, upto, curr);
     }
 
     public String countAndSay(int n) {
-        if (n == 1)
+        if(n == 1) {
             return "1";
-        String str = countAndSayRecursive(1, n, "1");
-        return str;
+        }
+
+        return countAndSayRecursive(1, n, "1");
     }
 }
