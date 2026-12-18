@@ -1,30 +1,28 @@
 class Solution {
     public String reverseWords(String s) {
-
-        s = s.trim(); // trim the spaces
+        s = s.trim();
 
         String[] words = s.split("\\s+");
-        int n = words.length;
+        // Stack<String> stack = new Stack<>();
+
+        // for(int i = 0; i < words.length; ++i) {
+        //     stack.push(words[i]);
+        // }
 
         StringBuilder sb = new StringBuilder();
-        Stack<String> st = new Stack<String>();
+        int n = words.length;
 
-        for(int i = 0; i < n; ++i) {
-            st.push(words[i]);
-            // sb.append(words[i]);
-
-            // if(i > 0) {
-            //     sb.append(" ");
-            // }
-        }
-
-        while(st.size() != 1) {
-            sb.append(st.pop());
+        for(int i = n - 1; i >= 0; --i) {
+            sb.append(words[i]);
             sb.append(" ");
         }
 
-        sb.append(st.pop());
+        // while(!stack.isEmpty()) {
+        //     sb.append(stack.pop());
+        //     sb.append(" ");
+        // }
 
+        sb.deleteCharAt(sb.length() - 1);
         return sb.toString();
     }
 }
