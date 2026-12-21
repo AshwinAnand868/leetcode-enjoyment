@@ -1,25 +1,25 @@
 class Solution {
 
-    public void backtrack(List<String> temp, List<List<String>> result, int index, String s) {
-        if(s.length() == index) {
-            List<String> partitions = new ArrayList<>(temp);
-            result.add(partitions);
+    private void backtrack(int index, String s, int n,
+            List<List<String>> partition, List<String> temp) {
+
+        if (index == s.length()) {
+            partition.add(new ArrayList<>(temp));
             return;
         }
 
-        // check every possible substring from that index
-        for(int i = index; i < s.length(); ++i) {
-            if(isPartition(index, i, s)) {
+        for (int i = index; i < n; ++i) {
+            if (isPalindrome(index, i, s)) {
                 temp.add(s.substring(index, i + 1));
-                backtrack(temp, result, i + 1, s);
+                backtrack(i + 1, s, n, partition, temp);
                 temp.remove(temp.size() - 1);
             }
         }
     }
 
-    private boolean isPartition(int start, int end, String s) {
-        while(start <= end) {
-            if(s.charAt(start) != s.charAt(end)) {
+    private boolean isPalindrome(int start, int end, String s) {
+        while (start <= end) {
+            if (s.charAt(start) != s.charAt(end)) {
                 return false;
             }
 
@@ -32,7 +32,9 @@ class Solution {
 
     public List<List<String>> partition(String s) {
         List<List<String>> result = new ArrayList<>();
-        backtrack(new ArrayList<>(), result, 0, s);
+
+        backtrack(0, s, s.length(), result, new ArrayList<>());
+
         return result;
     }
 }
