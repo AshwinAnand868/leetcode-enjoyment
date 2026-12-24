@@ -14,34 +14,39 @@
  * }
  */
 class Solution {
-    public List<String> binaryTreePaths(TreeNode root) {
-        List<String> result = new ArrayList<>();
-        if (root == null) return result;
 
-        helper(root, new StringBuilder(), result);
-        return result;
-    }
+    private void helper(TreeNode root, List<String> result, StringBuilder temp) {
 
-    public void helper(TreeNode node, StringBuilder path, List<String> result) {
-        int len = path.length();
+        if (root == null) return;
 
-        if (node.left == null && node.right == null) {
-            path.append(node.val);
-            result.add(path.toString());
-            path.setLength(len);
+        int len = temp.length();
+
+        if (len == 0) {
+            temp.append(root.val);
+        } else {
+            temp.append("->").append(root.val);
+        }
+
+        if (root.left == null && root.right == null) {
+            result.add(temp.toString());
+            temp.setLength(len);
             return;
         }
 
-        path.append(node.val).append("->");
+        helper(root.left, result, temp);
+        helper(root.right, result, temp);
 
-        if (node.left != null) {
-            helper(node.left, path, result);
-        }
+        temp.setLength(len);
+    }
 
-        if (node.right != null) {
-            helper(node.right, path, result);
-        }
+    public List<String> binaryTreePaths(TreeNode root) {
 
-        path.setLength(len);
+        List<String> result = new ArrayList<>();
+
+        if (root == null) return result;
+
+        helper(root, result, new StringBuilder());
+
+        return result;
     }
 }
