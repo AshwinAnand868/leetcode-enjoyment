@@ -1,40 +1,27 @@
 class Solution {
-    static final int MOD = 1_000_000_007;
 
-    public long power(long base, long exponent) {
-        if(exponent == 0) {
-            return 1;
-        }
+    static final long MOD = 1_000_000_007;
 
-        long result = power(base, exponent / 2);
+    private long fastPow(long x, long n) {
+        if (n == 0) return 1;
 
-        if(exponent % 2 == 0) {
-            return (result * result) % MOD;
+        long ans = fastPow(x, n / 2);
+
+        if (n % 2 == 0) {
+            return (ans * ans) % MOD;
         } else {
-            return (result * result * base) % MOD;
+            return (((ans * ans) % MOD) * x) % MOD;
         }
-
-        // return ans;
-
-        // while (exponent > 0) {
-        //     if (exponent % 2 == 1) {
-        //         ans = (ans * base) % MOD;
-        //         exponent = exponent - 1;
-        //     } else {
-        //         base = (base * base) % MOD;
-        //         exponent = exponent / 2;
-        //     }
-        // }
-
-        // return ans;
     }
 
     public int countGoodNumbers(long n) {
-        long evenProp = (n + 1) / 2;
-        long oddProp = n / 2;
 
-        long result = (power(5, evenProp) * power(4, oddProp)) % MOD;
+        long evenPower = (n + 1) / 2;
+        long oddPower = n / 2;
 
-        return (int) result;
+        long evenWays = fastPow(5, evenPower);
+        long oddWays = fastPow(4, oddPower);
+
+        return (int) ((evenWays * oddWays) % MOD);
     }
 }
