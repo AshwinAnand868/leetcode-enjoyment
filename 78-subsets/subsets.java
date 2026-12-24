@@ -1,23 +1,26 @@
 class Solution {
-    public void fetchSubsets(List<List<Integer>> result, List<Integer> temp, int[] nums, int index) {
-        if(index >= nums.length) {
+
+    private void helper(List<List<Integer>> result, int[] nums,
+                        List<Integer> temp, int index) {
+
+        if (index == nums.length) {
             result.add(new ArrayList<>(temp));
             return;
         }
 
-        // take
+        // Take case
         temp.add(nums[index]);
-        fetchSubsets(result, temp, nums, index + 1);
+        helper(result, nums, temp, index + 1);
         temp.remove(temp.size() - 1);
 
-        // skip
-        fetchSubsets(result, temp, nums, index + 1);
+        // Skip case
+        helper(result, nums, temp, index + 1);
     }
 
     public List<List<Integer>> subsets(int[] nums) {
         List<List<Integer>> result = new ArrayList<>();
 
-        fetchSubsets(result, new ArrayList<>(), nums, 0);
+        helper(result, nums, new ArrayList<>(), 0);
 
         return result;
     }
