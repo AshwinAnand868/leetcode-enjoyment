@@ -1,28 +1,35 @@
 class Solution {
 
-    private void collectTargetSumSubsets(List<List<Integer>> result, int[] candidates, int target, int index, int runningSum, List<Integer> temp) {
-        if(runningSum > target || index >= candidates.length) return;
+    private void helper(int[] nums, int n, int target, int sum,
+                        int index, List<List<Integer>> result,
+                        List<Integer> temp) {
 
-        if(runningSum == target) {
+        if(sum == target) {
             result.add(new ArrayList<>(temp));
             return;
         }
 
-        // take
-        runningSum += candidates[index];
-        temp.add(candidates[index]);
-        collectTargetSumSubsets(result, candidates, target, index, runningSum, temp); // reuse the same element multiple times at the same index
-        runningSum -= candidates[index];
-        temp.remove(temp.size() - 1);
+        if(index == n || sum > target) {
+            return;
+        }
 
-        // skip
-        collectTargetSumSubsets(result, candidates, target, index + 1, runningSum, temp);
+        for(int i = index; i < n; ++i) {
+
+            temp.add(nums[i]);
+
+            helper(nums, n, target, sum + nums[i],
+                   i, result, temp);
+
+            temp.remove(temp.size() - 1);
+        }
     }
 
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
+
         List<List<Integer>> result = new ArrayList<>();
 
-        collectTargetSumSubsets(result, candidates, target, 0, 0, new ArrayList<>());
+        helper(candidates, candidates.length, target,
+               0, 0, result, new ArrayList<>());
 
         return result;
     }
