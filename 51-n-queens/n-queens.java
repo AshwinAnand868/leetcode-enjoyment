@@ -26,48 +26,53 @@ class Solution {
         return true;
     }
 
-    public void solve(List<List<String>> result, List<String> board, int row) {
-        if(row == board.size()) {
+
+    private void solve(List<List<String>> result, List<String> board, int row) {
+        if(row == board.size()) { // if this is equal to board size
             result.add(new ArrayList<>(board));
             return;
         }
 
-        // keeping row as fix and changing cols
         for(int col = 0; col < board.size(); ++col) {
-            if(isValid(row, col, board)) { // if the queen can be placed at current row and col
+            // fixing row once
+            if(isValid(row, col, board)) {
+                
                 StringBuilder sb = new StringBuilder(board.get(row));
                 sb.setCharAt(col, 'Q');
                 board.set(row, sb.toString());
 
-                // moving to the next row
+                // after placing the queen for that column, go to the next row
                 solve(result, board, row + 1);
 
-                // resetting data
                 sb.setCharAt(col, '.');
                 board.set(row, sb.toString());
+
             }
+            
         }
     }
 
     public List<List<String>> solveNQueens(int n) {
         List<List<String>> result = new ArrayList<>();
 
+        // an empty chess board initially
         List<String> board = new ArrayList<>();
 
         for(int i = 0; i < n; ++i) {
-            StringBuilder row = new StringBuilder();
+            StringBuilder temp = new StringBuilder();
 
             for(int j = 0; j < n; ++j) {
-                row.append(".");
+                temp.append(".");
             }
 
-            board.add(row.toString());
+            board.add(temp.toString());
         }
 
+        // by now we would have our board filled
+        // ...., ...., ...., ...., like this and so on
 
-        solve(result, board, 0);
+        solve(result, board, 0); // starting from the first row
 
         return result;
-
     }
 }
